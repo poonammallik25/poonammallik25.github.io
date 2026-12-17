@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poonam Mallik | Data Analyst &amp; Frontend Developer</title>
+<meta name="description" content="Portfolio of Poonam Mallik: BCA graduate, data analysis with Power BI, Tableau, SQL and Python, and frontend projects built with HTML, CSS and JavaScript.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F4F2FF;
+  --ink:#2A1B4D;
+  --ink-soft:#5B4F7E;
+  --coral:#E8457C;
+  --teal:#0E8F8F;
+  --butter:#FFD166;
+  --card:#FFFFFF;
+  --line:#D9D3F0;
+  --head:"Bricolage Grotesque","Trebuchet MS",Arial,sans-serif;
+  --body:"Instrument Sans","Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:20;background:rgba(244,242,255,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font-family:var(--head);font-weight:800;font-size:20px;text-decoration:none}
+.logo span{color:var(--coral)}
+.nav nav{display:flex;gap:22px}
+.nav nav a{text-decoration:none;font-weight:500;font-size:15px;color:var(--ink-soft)}
+.nav nav a:hover{color:var(--coral)}
+
+/* hero */
+.hero{padding:64px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center}
+.hello{display:inline-block;background:var(--butter);padding:4px 14px;border-radius:999px;font-weight:600;font-size:14px;margin-bottom:18px}
+h1{font-family:var(--head);font-weight:800;font-size:clamp(44px,7vw,84px);line-height:.98;letter-spacing:-.03em}
+h1 .line2{color:var(--coral);display:block}
+.role{margin-top:20px;font-size:21px;color:var(--ink-soft);min-height:32px}
+.role b{color:var(--ink);border-right:3px solid var(--coral);padding-right:4px;font-weight:600}
+.intro{margin-top:14px;max-width:46ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;padding:12px 22px;border-radius:12px;font-weight:600;text-decoration:none;border:2px solid var(--ink);transition:transform .15s}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.ghost{background:transparent}
+.btn:hover{transform:translateY(-2px)}
+
+/* calculator */
+.calc{background:var(--ink);border-radius:26px;padding:20px;box-shadow:10px 10px 0 var(--coral);max-width:340px;justify-self:center;width:100%}
+.calc-title{color:#cfc6ee;font-size:13px;margin-bottom:10px;display:flex;justify-content:space-between}
+.screen{background:#1d1238;border-radius:14px;padding:12px 16px;text-align:right;min-height:84px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.screen .expr{color:#a99fd0;font-size:14px;min-height:20px;word-break:break-all}
+.screen .val{color:#fff;font-family:var(--head);font-weight:500;font-size:36px;line-height:1.1;word-break:break-all}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:14px}
+.keys button{font:600 18px var(--body);border:0;border-radius:12px;padding:13px 0;cursor:pointer;background:#3b2a6b;color:#fff;transition:transform .1s,background .15s}
+.keys button:hover{background:#4d3a86}
+.keys button:active{transform:scale(.94)}
+.keys .op{background:var(--teal)}
+.keys .op:hover{background:#13a6a6}
+.keys .clr{background:#7a3552}
+.keys .eq{background:var(--coral);grid-column:span 2}
+.keys .eq:hover{background:#f05b90}
+
+/* sections */
+section{padding:72px 0;border-top:1px solid var(--line)}
+h2{font-family:var(--head);font-weight:800;font-size:clamp(30px,4.5vw,46px);letter-spacing:-.02em;line-height:1.1;margin-bottom:12px}
+.lead{color:var(--ink-soft);max-width:60ch;margin-bottom:32px}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:230px 1fr;gap:40px;align-items:start}
+.avatar{width:230px;height:260px;border-radius:120px 120px 24px 24px;background:var(--butter);overflow:hidden;display:grid;place-items:center;font-family:var(--head);font-weight:800;font-size:72px;color:var(--ink)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:22px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.fact b{display:block;font-family:var(--head);font-size:22px}
+.fact span{color:var(--ink-soft);font-size:14px}
+
+/* skills */
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.skill-box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.skill-box h3{font-family:var(--head);font-size:20px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 13px;font-size:14px;font-weight:500}
+.chip.strong{background:var(--ink);color:#fff;border-color:var(--ink)}
+.legend{margin-top:16px;color:var(--ink-soft);font-size:14px}
+
+/* projects */
+.proj-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.proj{background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:transform .2s,box-shadow .2s;grid-column:span 2}
+.proj.wide{grid-column:span 3}
+.proj:hover{transform:translate(-4px,-4px);box-shadow:6px 6px 0 var(--coral)}
+.proj h3{font-family:var(--head);font-size:22px;line-height:1.15}
+.proj p{color:var(--ink-soft);font-size:15.5px;flex:1}
+.proj .chips .chip{font-size:13px}
+.proj a.link{font-weight:600;color:var(--coral);text-decoration:none;border-bottom:2px solid var(--coral);align-self:flex-start}
+.proj .soon{color:var(--ink-soft);font-size:14px}
+
+/* timeline */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.tl{border-left:3px solid var(--coral);padding-left:20px;margin-top:10px}
+.tl-item{margin-bottom:22px}
+.tl-item h3{font-family:var(--head);font-size:19px}
+.tl-item .when{color:var(--teal);font-weight:600;font-size:14px}
+.tl-item p,.tl-item li{color:var(--ink-soft);font-size:15.5px}
+.tl-item ul{padding-left:18px;margin-top:4px}
+
+/* education table */
+.table-wrap{overflow-x:auto;margin-top:8px}
+table{border-collapse:collapse;width:100%;min-width:520px;background:var(--card);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);font-size:15.5px}
+th{background:var(--ink);color:#fff;font-weight:600}
+tr:last-child td{border-bottom:0}
+
+/* contact */
+.contact{background:var(--ink);color:#fff;border-top:0}
+.contact h2{color:#fff}
+.contact .lead{color:#cfc6ee}
+.contact-links{display:flex;flex-wrap:wrap;gap:14px}
+.contact-links a{background:#fff;color:var(--ink);padding:13px 22px;border-radius:12px;font-weight:600;text-decoration:none}
+.contact-links a:hover{background:var(--butter)}
+footer{background:var(--ink);color:#a99fd0;text-align:center;padding:0 0 34px;font-size:14px}
+
+@media (max-width:860px){
+  .hero .wrap,.about-grid,.cols{grid-template-columns:1fr}
+  .proj,.proj.wide{grid-column:span 6}
+  .nav nav{gap:14px}
+  .nav nav a:nth-child(n+4){display:none}
+  .avatar{width:180px;height:210px;font-size:56px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .hero .wrap>*{animation:rise .8s both}
+  .hero .wrap>*:nth-child(2){animation-delay:.15s}
+  @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">poonam<span>.</span>dev</a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#journey">Journey</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <span class="hello">Hi, I'm Poonam</span>
+      <h1>I turn data<span class="line2">into clear answers.</span></h1>
+      <p class="role">I'm learning to build as a <b id="typed"></b></p>
+      <p class="intro">Recent BCA graduate from Nagpur. I analyse data with SQL, Python, Power BI and Tableau, and I'm building my frontend skills with HTML, CSS and JavaScript. Try the calculator on the right; I coded it myself.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">See my projects</a>
+        <a class="btn ghost" href="#contact">Contact me</a>
+      </div>
+    </div>
+
+    <div class="calc" role="group" aria-label="Working calculator">
+      <div class="calc-title"><span>Calculator (JavaScript)</span><span>keyboard works too</span></div>
+      <div class="screen" aria-live="polite"><div class="expr" id="expr"></div><div class="val" id="val">0</div></div>
+      <div class="keys" id="keys">
+        <button class="clr" data-k="C">C</button>
+        <button class="clr" data-k="DEL" aria-label="Delete">DEL</button>
+        <button class="op" data-k="%">%</button>
+        <button class="op" data-k="/">&divide;</button>
+        <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+        <button class="op" data-k="*">&times;</button>
+        <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+        <button class="op" data-k="-">&minus;</button>
+        <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+        <button class="op" data-k="+">+</button>
+        <button data-k="0">0</button><button data-k=".">.</button>
+        <button class="eq" data-k="=">=</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="avatar" id="avatar">
+      <!-- Add your photo as photo.jpg in the same folder. If it is missing, initials show instead. -->
+      <img src="photo.jpg" alt="Portrait of Poonam Mallik" onerror="this.remove();document.getElementById('avatar').textContent='PM'">
+    </div>
+    <div>
+      <h2>About me</h2>
+      <p class="lead" style="margin-bottom:0">I finished my BCA in 2025 and I enjoy finding the story inside messy data. I have completed a Data Analyst course with AI and a Python course, and job simulations with Deloitte and Tata. I like learning new tools fast, and I want to start my career as a graduate trainee in a technical team.</p>
+      <div class="facts">
+        <div class="fact"><b>BCA 2025</b><span>Mansarovar Global University</span></div>
+        <div class="fact"><b>4 languages</b><span>English, Hindi, Marathi, Odia</span></div>
+        <div class="fact"><b>2 simulations</b><span>Deloitte and Tata, on Forage</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>What I work with</h2>
+    <p class="lead">Dark chips are the tools I use most. Light chips are the ones I know at a basic level and keep practising.</p>
+    <div class="skill-grid">
+      <div class="skill-box"><h3>Data analysis</h3><div class="chips">
+        <span class="chip strong">Excel</span><span class="chip strong">Power BI</span><span class="chip strong">Tableau</span><span class="chip strong">SQL / MySQL</span><span class="chip">Pivot tables</span><span class="chip">Power Query</span><span class="chip">Data cleaning</span></div></div>
+      <div class="skill-box"><h3>Programming</h3><div class="chips">
+        <span class="chip">Python</span><span class="chip">Java</span><span class="chip">SQL</span><span class="chip">Git and GitHub</span></div></div>
+      <div class="skill-box"><h3>Frontend</h3><div class="chips">
+        <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Responsive layout</span></div></div>
+      <div class="skill-box"><h3>Support and people</h3><div class="chips">
+        <span class="chip strong">Customer support</span><span class="chip strong">Communication</span><span class="chip">Troubleshooting</span><span class="chip">Teamwork</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="lead">Things I have built and published. Click a project to see the code on GitHub.</p>
+    <div class="proj-grid">
+      <article class="proj wide">
+        <h3>Python Calculator</h3>
+        <p>A command-line calculator written in Python, with a tutorial and a demo screenshot in the README.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Git</span></div>
+        <a class="link" href="https://github.com/poonammallik25/python-calculator" target="_blank" rel="noopener">View on GitHub</a>
+      </article>
+      <article class="proj wide">
+        <h3>Sales Performance Analysis</h3>
+        <p>Analysis of sales data to find which products, regions and months drive the most revenue.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Data analysis</span></div>
+        <a class="link" href="https://github.com/poonammallik25/Sales-Performance-Analysis" target="_blank" rel="noopener">View on GitHub</a>
+      </article>
+      <article class="proj wide">
+        <h3>Customer Analytics and Revenue Forecasting</h3>
+        <p>Looks at customer behaviour and builds a simple revenue forecast from past data.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Forecasting</span></div>
+        <a class="link" href="https://github.com/poonammallik25/Customer-Analytics-Revenue-Forecasting" target="_blank" rel="noopener">View on GitHub</a>
+      </article>
+      <article class="proj wide">
+        <h3>HR Analytics Dashboard</h3>
+        <p>An interactive Power BI dashboard on employee data: departments, salary, ratings, cities and remote work.</p>
+        <div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span></div>
+        <span class="soon">Screenshots coming soon</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="journey">
+  <div class="wrap cols">
+    <div>
+      <h2>Experience</h2>
+      <div class="tl">
+        <div class="tl-item">
+          <h3>Customer Support Advisor</h3>
+          <div class="when">Concentrix (Zomato process), Pune | Dec 2021 to Apr 2022</div>
+          <ul>
+            <li>Solved customer issues over voice and chat.</li>
+            <li>Logged cases clearly and escalated when needed.</li>
+          </ul>
+        </div>
+      </div>
+      <h2 style="margin-top:36px">Certificates</h2>
+      <div class="tl">
+        <div class="tl-item"><h3>Deloitte Data Analytics Simulation</h3><p>Built a telemetry dashboard in Tableau (Forage).</p></div>
+        <div class="tl-item"><h3>Tata GenAI Powered Data Analytics Simulation</h3><p>Exploratory analysis and a modelling plan for a credit-risk case (Forage).</p></div>
+        <div class="tl-item"><h3>Data Analyst with AI and Python</h3><p>Courses at Naresh IT, Hyderabad.</p></div>
+      </div>
+    </div>
+    <div>
+      <h2>Education</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Qualification</th><th>Institution</th><th>Year</th><th>Score</th></tr></thead>
+          <tbody>
+            <tr><td>BCA</td><td>Mansarovar Global University</td><td>2025</td><td>CGPA 7.19</td></tr>
+            <tr><td>Diploma in Computer Science</td><td>MSBTE</td><td>2021</td><td>83%</td></tr>
+            <tr><td>12th</td><td>MSBSHSE</td><td>2019</td><td>58%</td></tr>
+            <tr><td>10th</td><td>MSBSHSE</td><td>2017</td><td>75%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Let's work together</h2>
+    <p class="lead">I'm looking for a graduate trainee or entry-level role in a technical team. Send me an email and I'll reply quickly.</p>
+    <div class="contact-links">
+      <a href="mailto:poonammallik20@gmail.com">Email me</a>
+      <a href="https://www.linkedin.com/in/poonammallik-648aba413" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/poonammallik25" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>Designed and coded by Poonam Mallik</footer>
+
+<script>
+/* Typing text */
+(function(){
+  var words=["data analyst","frontend developer","problem solver"];
+  var el=document.getElementById("typed"),w=0,c=0,del=false;
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){el.textContent=words[0];return;}
+  function tick(){
+    var word=words[w];
+    el.textContent=word.slice(0,c);
+    if(!del&&c===word.length){del=true;return setTimeout(tick,1400);}
+    if(del&&c===0){del=false;w=(w+1)%words.length;}
+    c+=del?-1:1;
+    setTimeout(tick,del?45:90);
+  }
+  tick();
+})();
+
+/* Calculator (no eval) */
+(function(){
+  var exprEl=document.getElementById("expr"),valEl=document.getElementById("val");
+  var cur="0",prev=null,op=null,fresh=false;
+  var sym={"+":"+","-":"\u2212","*":"\u00d7","/":"\u00f7","%":"mod"};
+  function calc(a,b,o){
+    a=parseFloat(a);b=parseFloat(b);
+    var r;
+    if(o==="+")r=a+b;else if(o==="-")r=a-b;else if(o==="*")r=a*b;
+    else if(o==="/"){if(b===0)return "Cannot divide by 0";r=a/b;}
+    else if(o==="%"){if(b===0)return "Cannot divide by 0";r=a%b;}
+    return String(parseFloat(r.toPrecision(12)));
+  }
+  function show(){
+    valEl.textContent=cur;
+    exprEl.textContent=op?(prev+" "+sym[op]):"";
+    valEl.style.fontSize=cur.length>11?"22px":"";
+  }
+  function press(k){
+    if(isNaN(cur)&&cur!=="-"){cur="0";prev=null;op=null;}
+    if(k>="0"&&k<="9"){
+      if(fresh||cur==="0"){cur=k;fresh=false;}else if(cur.length<14){cur+=k;}
+    }else if(k==="."){
+      if(fresh){cur="0";fresh=false;}
+      if(cur.indexOf(".")<0)cur+=".";
+    }else if(k==="C"){cur="0";prev=null;op=null;fresh=false;}
+    else if(k==="DEL"){cur=cur.length>1&&!fresh?cur.slice(0,-1):"0";}
+    else if(k==="="){
+      if(op!==null){cur=calc(prev,cur,op);prev=null;op=null;fresh=true;exprEl.textContent="";valEl.textContent=cur;return;}
+    }else{
+      if(op!==null&&!fresh){cur=calc(prev,cur,op);if(isNaN(cur)){op=null;prev=null;show();return;}}
+      prev=cur;op=k;fresh=true;
+    }
+    show();
+  }
+  document.getElementById("keys").addEventListener("click",function(e){
+    var b=e.target.closest("button");if(b)press(b.dataset.k);
+  });
+  window.addEventListener("keydown",function(e){
+    if(e.ctrlKey||e.metaKey||e.altKey)return;
+    var t=e.target.tagName;if(t==="INPUT"||t==="TEXTAREA")return;
+    var k=e.key;
+    if("0123456789.+-*/%".indexOf(k)>-1&&k.length===1){press(k);}
+    else if(k==="Enter"||k==="="){e.preventDefault();press("=");}
+    else if(k==="Backspace"){press("DEL");}
+    else if(k==="Escape"){press("C");}
+  });
+  show();
+})();
+</script>
+</body>
+</html>
